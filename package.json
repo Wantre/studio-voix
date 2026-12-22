@@ -1,0 +1,1 @@
+{"name":"studio-voix","private":true,"type":"module","scripts":{"start":"node server.mjs","test":"node --test test/moteur.test.mjs"}}

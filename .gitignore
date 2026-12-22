@@ -1,0 +1,8 @@
+# Voix, paroles et projets : jamais publiés
+prises/
+test/sorties/
+.claude/
+node_modules/
+*.wav
+*.mp3
+*.studio

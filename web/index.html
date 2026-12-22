@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23ff8a70'/%3E%3Cstop offset='.45' stop-color='%23d8281f'/%3E%3Cstop offset='1' stop-color='%23500a08'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Cpath d='M12 9v14l11-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio/studio.css">
+</head>
+<body>
+<canvas id="decor" aria-hidden="true"></canvas>
+<header id="top">
+  <div class="half">
+    <div class="line"><nav id="menus" aria-label="Menus"></nav></div>
+    <div class="line" id="transport" aria-label="Transport"><button class="ic" id="undo" aria-label="Annuler" title="Annuler (Ctrl+Z)"></button><button class="ic" id="redo" aria-label="Rétablir" title="Rétablir (Ctrl+Y)"></button><label class="in gr"><select id="snap" aria-label="Grille"><option value="4">Grille mesure</option><option value="1" selected>Grille temps</option><option value="0.5">Grille 1/8</option><option value="0.25">Grille 1/16</option><option value="0">Grille libre</option></select></label><button class="ic" id="metro" aria-pressed="false" aria-label="Métronome" title="Métronome (C)"></button><button class="ic" id="kbd" aria-pressed="false" aria-label="Clavier musical" title="Clavier musical (K)"></button><span class="grow"></span><button class="tp" id="zero" aria-label="Retour au début" title="Retour au début (Entrée)"></button><button class="tp" id="loop" aria-pressed="false" aria-label="Boucle" title="Boucle (L)"></button><button class="tp rec" id="rec" aria-pressed="false" aria-label="Enregistrer" title="Enregistrer (R)"><i></i></button></div>
+  </div>
+  <div class="orbz"><button id="play" aria-label="Lire" title="Lecture (Espace)"></button></div>
+  <div class="half r">
+    <div class="line"><button id="pname" title="Renommer le morceau"></button><span id="saved" aria-live="polite">Enregistré</span><span class="grow"></span><div class="seg" id="vues"><button data-v="morceau" aria-pressed="true">Morceau</button><button data-v="scene" aria-pressed="false" title="Vue Scène (V)">Scène</button></div><button class="btn sm" id="find">Chercher <kbd>Ctrl+K</kbd></button><button class="btn main sm" id="export">Exporter</button></div>
+    <div class="line"><div class="lcd"><output id="cbar" aria-label="Mesure">1.1</output><output id="clock" aria-label="Temps">0:00,0</output>
+      <label><input id="bpm" inputmode="decimal" aria-label="Tempo"><span>BPM</span></label><button id="tap" title="Tape le rythme">Taper</button>
+      <label><select id="sig" aria-label="Mesure"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option><option value="5">5/4</option></select></label>
+      <label><select id="kr" aria-label="Tonalité"></select><select id="km" aria-label="Mode"><option value="minor">mineur</option><option value="major">majeur</option><option value="harmonic">harmonique</option><option value="chromatic">libre</option></select></label><canvas id="mm" aria-hidden="true"></canvas></div></div>
+  </div>
+  <span id="busy" role="status" hidden></span>
+</header>
+<section id="stage" aria-label="Scène"></section>
+<main id="work">
+  <div id="heads" aria-label="Pistes"></div>
+  <div id="tl" tabindex="0" aria-label="Arrangement"><div id="tlsize"><canvas id="tlcv"></canvas></div></div>
+  <aside id="side"><div id="stabs" class="tabs" role="tablist"><button role="tab" data-side="make">Créer</button><button role="tab" data-side="sounds">Sons</button><button role="tab" data-side="lyr">Paroles</button></div><div id="make" class="pane"></div><div id="sounds" class="pane" hidden></div><div id="lyr" class="pane" hidden></div></aside>
+  <button id="sidex" aria-label="Montrer ou cacher le panneau de droite" title="Panneau de droite (N)"></button>
+</main>
+<section id="dock">
+  <div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Hauteur du panneau"></div>
+  <div id="tabs" class="tabs" role="tablist"><button role="tab" data-tab="editor">Éditeur</button><button role="tab" data-tab="voice">Voix</button><button role="tab" data-tab="fx">Son et effets</button><button role="tab" data-tab="mix">Mixeur</button><span class="grow"></span><button id="dockx" aria-label="Montrer ou cacher le panneau du bas" title="Panneau du bas (B)"></button></div>
+  <div id="editor" class="dk"></div><div id="voice" class="dk" hidden></div><div id="fx" class="dk" hidden></div><div id="mix" class="dk" hidden></div>
+</section>
+<div id="toast" role="status"></div>
+<noscript>Active JavaScript pour utiliser le studio.</noscript>
+<script type="module" src="studio/main.js"></script>
+</body>
+</html>
